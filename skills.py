@@ -1,5 +1,5 @@
 class Skills:
-    """It mainly manges the skills records of the user for the CV Builder application.
+    """It mainly manages the skills records of the user for the CV Builder application.
     It handles the CRUD operations(CREATE, READ, UPDATE and for the 'skills' table, which will perform the above
     operations and store the user's information or profile using the personal_id.
     """
@@ -16,7 +16,8 @@ class Skills:
             """
         #Columns: 
         #skill_id : Auto-incremeting identifier for each skill entered
-        #personal_id
+        #personal_id: A foreign key linking this skill to an individual in personal_info
+        #skill_name: the skill name or the skill text eg; "Python"
         self.db.execute(
             """
             CREATE TABLE IF NOT EXIST skills(
@@ -26,6 +27,9 @@ class Skills:
                 FOREIGN KEY (personal_id) REFERENCES personal_info(personal_id)
                 )
                 """
+        """The FOREIGN KEY constraint ensures skills can't exist for a
+        personal_id that doesn't have a matching record in personal_info,
+        preserving referential integrity."""
         )
 
     def add_skill(self, personal_id, skill_name):
