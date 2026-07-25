@@ -31,7 +31,7 @@ well, with no design experience required.
 ---
 
 ## Project Structure
-
+```
 cv-builder-group4/
 ├── main.py              # Entry point, runs the menu loop
 ├── database.py          # SQLite connection handler
@@ -42,7 +42,7 @@ cv-builder-group4/
 ├── cv_generator.py      # Reads all stored data and writes the final CV file
 ├── test_integration.py  # Automated tests covering the full pipeline
 └── README.md
-
+```
 ---
 
 ## Requirements
