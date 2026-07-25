@@ -86,11 +86,11 @@ PASSED.
 
 ---
 
-## Limitations
+## What Makes It Useful ??
 
-- No GUI. everything runs through the terminal
-- No internet connection or external database used
-- CV is saved as plain text only, not PDF or Word
+- Works completely offline, no internet connection needed
+- Free to use, no subscriptions or paid software required
+- Update your CV anytime without rebuilding it from scratch
 
 ---
 
