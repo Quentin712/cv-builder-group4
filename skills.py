@@ -21,8 +21,8 @@ class Skills:
         self.db.execute(
             """
             CREATE TABLE IF NOT EXISTS skills(
-                skill_id INT PRIMARY KEY AUTOINCREMENT,    
-                personal_id INT NOT NULL,
+                skill_id INTEGER PRIMARY KEY AUTOINCREMENT,    
+                personal_id INTEGER NOT NULL,
                 skill_name TEXT NOT NULL,
                 FOREIGN KEY (personal_id) REFERENCES personal_info(personal_id) ON DELETE CASCADE
                 )
