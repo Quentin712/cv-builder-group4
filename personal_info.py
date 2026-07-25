@@ -1,3 +1,5 @@
+import re
+
 class PersonalInfo:
     """Manages personal information for the CV Builder application."""
 
