@@ -20,7 +20,7 @@ class Skills:
         #skill_name: the skill name or the skill text eg; "Python"
         self.db.execute(
             """
-            CREATE TABLE IF NOT EXIST skills(
+            CREATE TABLE IF NOT EXISTS skills(
                 skill_id INT PRIMARY KEY AUTOINCREMENT,    
                 personal_id INT NOT NULL,
                 skill_name TEXT NOT NULL,
