@@ -41,7 +41,7 @@ class Skills:
             (personal_id, skill_name),
         )
 
-    def get_skill(self, personal_id):
+    def get_skills(self, personal_id):
         """ This method mainly helps the user to retrieve all skills belonging
           the user  """
 
