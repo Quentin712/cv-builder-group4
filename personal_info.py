@@ -74,7 +74,6 @@ class PersonalInfo:
         if field not in allowed_fields:
             print("Error: Invalid field name.")
             return False
-
         if field == "email" and not self.validate_email(new_value):
             print("Error: Invalid email format.")
             return False
@@ -83,15 +82,14 @@ class PersonalInfo:
             existing = self.db.fetchone(
                 "SELECT personal_id FROM personal_info WHERE email = ? AND personal_id != ?",
                 (new_value, personal_id),
-    )
-    if existing:
-        print("Error: This email is already registered to another person.")
-        return False
+            )
+            if existing:
+                print("Error: This email is already registered to another person.")
+                return False
 
         if field == "phone" and not self.validate_phone(new_value):
             print("Error: Invalid phone number.")
             return False
-
         self.db.execute(
             f"UPDATE personal_info SET {field} = ? WHERE personal_id = ?",
             (new_value, personal_id),
