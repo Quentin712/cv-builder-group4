@@ -26,10 +26,12 @@ class PersonalInfo:
         pattern = r"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$"
         return re.match(pattern, email) is not None
 
-    # Check that a phone number has at least 7 digits once spaces and dashes are removed
+    # Check that a phone number has at least 7 digits once spaces and dashes are removed and accept country code
     @staticmethod
     def validate_phone(phone):
         cleaned = phone.replace(" ", "").replace("-", "")
+        if cleaned.startswith("+"):
+            cleaned = cleaned[1:]
         return cleaned.isdigit() and len(cleaned) >= 7
 
     # Validate and insert a new personal info record
