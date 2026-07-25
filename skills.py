@@ -27,9 +27,9 @@ class Skills:
                 FOREIGN KEY (personal_id) REFERENCES personal_info(personal_id) ON DELETE CASCADE
                 )
                 """
-        """The FOREIGN KEY constraint ensures skills can't exist for a
-        personal_id that doesn't have a matching record in personal_info,
-        preserving referential integrity."""
+        #The FOREIGN KEY constraint ensures skills can't exist for a
+        #personal_id that doesn't have a matching record in personal_info,
+        #preserving referential integrity.
         )
 
     def add_skill(self, personal_id, skill_name):
@@ -47,7 +47,7 @@ class Skills:
 
         return self.db.fetchall(
             "SELECT * FROM skills where personal_id = ?", 
-            (personal_id)
+            (personal_id,)
         )
 
     def update_skill(self, skill_id, new_skill_name):
@@ -64,6 +64,6 @@ class Skills:
 
         self.db.execute(
             "DELETE FROM skills WHERE skill_id = ?", 
-            (skill_id)
+            (skill_id,)
         )
     
