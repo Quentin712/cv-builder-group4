@@ -76,6 +76,15 @@ class PersonalInfo:
         if field == "email" and not self.validate_email(new_value):
             print("Error: Invalid email format.")
             return False
+    # Checks for a duplicate email before inserting
+        if field == "email":
+            existing = self.db.fetchone(
+                "SELECT personal_id FROM personal_info WHERE email = ? AND personal_id != ?",
+                (new_value, personal_id),
+    )
+    if existing:
+        print("Error: This email is already registered to another person.")
+        return False
 
         if field == "phone" and not self.validate_phone(new_value):
             print("Error: Invalid phone number.")
