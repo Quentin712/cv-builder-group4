@@ -2,7 +2,9 @@ class Education:
     """Manages education records for CV Builder application."""
 
     def __init__(self, db):
+        # the databse connection that we'll be used for all queries.
         self.db = db
+        # this makes sure the education table exists as soon as execution starts.
         self._create_table()
 
     def _create_table(self):
@@ -19,8 +21,10 @@ class Education:
             )
             """
         )
-
+# this matches each education record back to person x through personal_id
+    
     def add_education(self, personal_id, institution, degree, start_year, end_year=None):
+        # this inserts one new education record for person x.
         self.db.execute(
             """INSERT INTO education (personal_id, institution, degree, start_year, end_year)
                VALUES (?, ?, ?, ?, ?)""",
@@ -28,12 +32,14 @@ class Education:
         )
 
     def get_education(self, personal_id):
+        # grabs every education record that belongs to person x.
         return self.db.fetchall(
             "SELECT * FROM education WHERE personal_id = ?", (personal_id,)
         )
 
     def update_education(self, education_id, field, new_value):
         allowed_fields = ["institution", "degree", "start_year", "end_year"]
+        # only these columns are allowed to be changed, so no random input gets in
         if field not in allowed_fields:
             print("Error: Invalid field name.")
             return False
@@ -44,6 +50,7 @@ class Education:
         return True
 
     def delete_education(self, education_id):
+        # removes one education record by its unique id
         self.db.execute(
             "DELETE FROM education WHERE education_id = ?", (education_id,)
         )
