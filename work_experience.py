@@ -2,6 +2,7 @@ class WorkExperience:
     """Manages work experience records for the CV Builder application."""
 
     def __init__(self, db):
+        # Store the database connection and create the table if it doesn't exist
         self.db = db
         self._create_table()
 
