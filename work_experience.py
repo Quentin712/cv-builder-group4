@@ -7,6 +7,7 @@ class WorkExperience:
         self._create_table()
 
     def _create_table(self):
+        # Create the work_experience table to store users' job history.
         self.db.execute(
             """
             CREATE TABLE IF NOT EXISTS work_experience (
