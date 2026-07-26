@@ -35,6 +35,7 @@ class WorkExperience:
         end_date="Present",
         description=""
     ):
+        # Insert a new work experience record into the database.
         self.db.execute(
             """
             INSERT INTO work_experience
@@ -54,13 +55,14 @@ class WorkExperience:
         )
 
     def get_experience(self, personal_id):
+        # Retrieve all work experience records for a specific user.
         return self.db.fetchall(
             "SELECT * FROM work_experience WHERE personal_id = ?",
             (personal_id,)
         )
 
     def update_experience(self, experience_id, field, new_value):
-
+        # List of fields that are allowed to be updated.
         allowed_fields = [
             "job_title",
             "company_name",
@@ -69,16 +71,16 @@ class WorkExperience:
             "end_date",
             "description"
         ]
-
+        # Prevent updating fields that are not allowed.
         if field not in allowed_fields:
             print("Error: Invalid field name.")
             return False
-
+        # Update the selected field with the new value.
         self.db.execute(
             f"UPDATE work_experience SET {field} = ? WHERE experience_id = ?",
             (new_value, experience_id)
         )
-
+        # Indicate that the update was successful.
         return True
 
     def delete_experience(self, experience_id):
